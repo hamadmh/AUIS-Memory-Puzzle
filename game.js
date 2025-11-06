@@ -1,6 +1,6 @@
 /**
  * AUIS Memory Sequence Puzzle
- * A challenging memory game where players must remember and repeat sequences
+ * A beautiful memory game with stunning visuals
  */
 
 class MemoryGame {
@@ -14,15 +14,21 @@ class MemoryGame {
         this.sequenceIndex = 0;
         this.intervalId = null;
         this.playerName = '';
+        this.score = 0;
 
-        // Leaderboard data
-        this.leaderboardData = [];
+        // Leaderboard data (persisted in localStorage)
+        this.leaderboardData = this.loadLeaderboard();
 
         // DOM elements
         this.startBtn = document.getElementById('startBtn');
         this.levelDisplay = document.getElementById('turn');
+        this.levelValue = document.getElementById('levelValue');
+        this.scoreValue = document.getElementById('scoreValue');
         this.gridCells = document.querySelectorAll('.grid-cell');
-        this.cellImages = Array.from(this.gridCells).map(cell => cell.querySelector('img'));
+        this.modal = document.getElementById('leaderboardModal');
+        this.playAgainBtn = document.getElementById('playAgainBtn');
+        this.closeModalBtn = document.getElementById('closeModalBtn');
+        this.finalLevelSpan = document.getElementById('finalLevel');
 
         this.init();
     }
@@ -35,6 +41,20 @@ class MemoryGame {
 
         this.gridCells.forEach((cell, index) => {
             cell.addEventListener('click', () => this.handleCellClick(index));
+        });
+
+        this.playAgainBtn.addEventListener('click', () => {
+            this.closeModal();
+            setTimeout(() => this.startGame(), 300);
+        });
+
+        this.closeModalBtn.addEventListener('click', () => this.closeModal());
+
+        // Close modal when clicking outside
+        this.modal.addEventListener('click', (e) => {
+            if (e.target === this.modal) {
+                this.closeModal();
+            }
         });
     }
 
@@ -54,10 +74,10 @@ class MemoryGame {
      * Get player name via prompt
      */
     getPlayerName() {
-        this.playerName = prompt("What is your name?");
+        this.playerName = prompt("🎮 Enter your name to start:");
 
         while (!this.playerName || this.playerName.trim() === '') {
-            this.playerName = prompt("Your name cannot be empty. Please enter your name:");
+            this.playerName = prompt("⚠️ Name cannot be empty. Please enter your name:");
         }
 
         this.playerName = this.playerName.trim();
@@ -70,10 +90,11 @@ class MemoryGame {
         this.sequence = [];
         this.playerInput = [];
         this.level = 1;
+        this.score = 0;
         this.sequenceIndex = 0;
         this.isComputerTurn = true;
         this.isGameActive = true;
-        this.updateLevelDisplay();
+        this.updateDisplay();
         this.showAllCells();
     }
 
@@ -81,7 +102,6 @@ class MemoryGame {
      * Generate random sequence for the game
      */
     generateSequence() {
-        // Generate 30 random numbers (0-8) for the entire game
         for (let i = 0; i < 30; i++) {
             this.sequence.push(Math.floor(Math.random() * 9));
         }
@@ -94,6 +114,7 @@ class MemoryGame {
         this.isComputerTurn = true;
         this.isGameActive = false;
         this.sequenceIndex = 0;
+        this.levelDisplay.textContent = '👀 Watch carefully...';
 
         this.intervalId = setInterval(() => {
             if (this.sequenceIndex >= this.level) {
@@ -120,6 +141,7 @@ class MemoryGame {
         this.showAllCells();
         this.isComputerTurn = false;
         this.isGameActive = true;
+        this.levelDisplay.textContent = '✨ Your turn!';
     }
 
     /**
@@ -130,6 +152,12 @@ class MemoryGame {
 
         this.playerInput.push(index);
         this.hideCell(index);
+
+        // Add click animation
+        this.gridCells[index].style.transform = 'scale(0.9)';
+        setTimeout(() => {
+            this.gridCells[index].style.transform = '';
+        }, 100);
 
         setTimeout(() => this.showAllCells(), 200);
 
@@ -143,13 +171,11 @@ class MemoryGame {
         const currentIndex = this.playerInput.length - 1;
         const expectedIndex = this.sequence[currentIndex];
 
-        // Check if the last input is correct
         if (this.playerInput[currentIndex] !== expectedIndex) {
             this.endGame(false);
             return;
         }
 
-        // Check if player completed the level
         if (this.playerInput.length === this.level) {
             this.levelUp();
         }
@@ -160,8 +186,10 @@ class MemoryGame {
      */
     levelUp() {
         this.level++;
+        this.score += 10;
         this.playerInput = [];
-        this.updateLevelDisplay();
+        this.updateDisplay();
+        this.levelDisplay.textContent = '🎉 Level Up!';
 
         setTimeout(() => {
             this.playSequence();
@@ -173,10 +201,15 @@ class MemoryGame {
      */
     endGame(won) {
         this.isGameActive = false;
+        this.score = (this.level - 1) * 10;
 
         if (!won) {
-            this.levelDisplay.textContent = `Game Over! Final Level: ${this.level}`;
+            this.levelDisplay.textContent = '❌ Wrong! Game Over';
             this.addToLeaderboard(this.playerName, this.level);
+
+            setTimeout(() => {
+                this.showModal();
+            }, 1000);
         }
     }
 
@@ -184,8 +217,8 @@ class MemoryGame {
      * Hide a specific cell
      */
     hideCell(index) {
-        if (this.cellImages[index]) {
-            this.cellImages[index].style.display = 'none';
+        if (this.gridCells[index]) {
+            this.gridCells[index].classList.add('hidden');
         }
     }
 
@@ -193,16 +226,34 @@ class MemoryGame {
      * Show all cells
      */
     showAllCells() {
-        this.cellImages.forEach(img => {
-            if (img) img.style.display = 'block';
+        this.gridCells.forEach(cell => {
+            cell.classList.remove('hidden');
         });
     }
 
     /**
-     * Update level display
+     * Update display elements
      */
-    updateLevelDisplay() {
-        this.levelDisplay.textContent = `Level: ${this.level}`;
+    updateDisplay() {
+        this.levelValue.textContent = this.level;
+        this.scoreValue.textContent = this.score;
+        this.levelDisplay.textContent = `Level ${this.level}`;
+    }
+
+    /**
+     * Show modal popup
+     */
+    showModal() {
+        this.finalLevelSpan.textContent = this.level;
+        this.renderLeaderboard();
+        this.modal.classList.add('active');
+    }
+
+    /**
+     * Close modal popup
+     */
+    closeModal() {
+        this.modal.classList.remove('active');
     }
 
     /**
@@ -211,7 +262,13 @@ class MemoryGame {
     addToLeaderboard(name, score) {
         this.leaderboardData.push({ name, score });
         this.sortLeaderboard(false);
-        this.renderLeaderboard();
+
+        // Keep only top 10
+        if (this.leaderboardData.length > 10) {
+            this.leaderboardData = this.leaderboardData.slice(0, 10);
+        }
+
+        this.saveLeaderboard();
     }
 
     /**
@@ -229,11 +286,17 @@ class MemoryGame {
     renderLeaderboard() {
         const tableBody = document.querySelector('.table-data');
 
+        if (this.leaderboardData.length === 0) {
+            tableBody.innerHTML = '<tr><td colspan="3" style="padding: 2rem;">No scores yet. Be the first!</td></tr>';
+            return;
+        }
+
         let html = '';
         this.leaderboardData.forEach((entry, index) => {
+            const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '';
             html += `
                 <tr>
-                    <td>${index + 1}</td>
+                    <td>${medal || index + 1}</td>
                     <td>${this.escapeHtml(entry.name)}</td>
                     <td>${entry.score}</td>
                 </tr>
@@ -241,6 +304,29 @@ class MemoryGame {
         });
 
         tableBody.innerHTML = html;
+    }
+
+    /**
+     * Load leaderboard from localStorage
+     */
+    loadLeaderboard() {
+        try {
+            const data = localStorage.getItem('auisMemoryLeaderboard');
+            return data ? JSON.parse(data) : [];
+        } catch (e) {
+            return [];
+        }
+    }
+
+    /**
+     * Save leaderboard to localStorage
+     */
+    saveLeaderboard() {
+        try {
+            localStorage.setItem('auisMemoryLeaderboard', JSON.stringify(this.leaderboardData));
+        } catch (e) {
+            console.error('Could not save leaderboard:', e);
+        }
     }
 
     /**
