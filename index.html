@@ -7,72 +7,124 @@
     <link rel="icon" href="logo.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+    <!-- Animated Background -->
+    <div class="animated-background">
+        <div class="circle circle-1"></div>
+        <div class="circle circle-2"></div>
+        <div class="circle circle-3"></div>
+    </div>
+
     <!-- Game Section -->
-    <section class="game-section">
+    <div class="game-wrapper">
         <div class="game-container">
-            <h1 class="game-title">AUIS SEQUENCE MEMORY PUZZLE</h1>
+            <h1 class="game-title">
+                <span class="title-icon">🧠</span>
+                AUIS SEQUENCE MEMORY
+                <span class="title-icon">✨</span>
+            </h1>
+
+            <div class="stats-bar">
+                <div class="stat-item">
+                    <span class="stat-label">Level</span>
+                    <span class="stat-value" id="levelValue">-</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Score</span>
+                    <span class="stat-value" id="scoreValue">0</span>
+                </div>
+            </div>
 
             <div class="menu">
-                <button class="start-btn" id="startBtn" aria-label="Start Game">Start</button>
+                <button class="start-btn" id="startBtn">
+                    <span class="btn-text">START GAME</span>
+                    <span class="btn-glow"></span>
+                </button>
                 <div class="level-display" id="turn"></div>
             </div>
 
-            <div class="game-grid">
-                <button class="grid-cell" data-index="0" aria-label="Cell 1">
-                    <img src="logo.png" alt="AUIS Logo" width="120" height="120" />
+            <div class="game-grid-container">
+                <div class="game-grid">
+                    <button class="grid-cell" data-index="0">
+                        <img src="logo.png" alt="AUIS Logo" />
+                        <div class="cell-overlay"></div>
+                    </button>
+                    <button class="grid-cell" data-index="1">
+                        <img src="logo.png" alt="AUIS Logo" />
+                        <div class="cell-overlay"></div>
+                    </button>
+                    <button class="grid-cell" data-index="2">
+                        <img src="logo.png" alt="AUIS Logo" />
+                        <div class="cell-overlay"></div>
+                    </button>
+                    <button class="grid-cell" data-index="3">
+                        <img src="logo.png" alt="AUIS Logo" />
+                        <div class="cell-overlay"></div>
+                    </button>
+                    <button class="grid-cell" data-index="4">
+                        <img src="logo.png" alt="AUIS Logo" />
+                        <div class="cell-overlay"></div>
+                    </button>
+                    <button class="grid-cell" data-index="5">
+                        <img src="logo.png" alt="AUIS Logo" />
+                        <div class="cell-overlay"></div>
+                    </button>
+                    <button class="grid-cell" data-index="6">
+                        <img src="logo.png" alt="AUIS Logo" />
+                        <div class="cell-overlay"></div>
+                    </button>
+                    <button class="grid-cell" data-index="7">
+                        <img src="logo.png" alt="AUIS Logo" />
+                        <div class="cell-overlay"></div>
+                    </button>
+                    <button class="grid-cell" data-index="8">
+                        <img src="logo.png" alt="AUIS Logo" />
+                        <div class="cell-overlay"></div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard Modal -->
+    <div class="modal-overlay" id="leaderboardModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title">🏆 Game Over! 🏆</h2>
+                <p class="modal-subtitle">Final Level: <span id="finalLevel">-</span></p>
+            </div>
+
+            <div class="leaderboard-container">
+                <h3 class="leaderboard-heading">Top Scores</h3>
+                <div class="table-wrapper">
+                    <table class="leaderboard-table">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Name</th>
+                                <th class="sortable" onclick="sortScoresDesc()">
+                                    Level
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="table-data"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                <button class="action-btn primary-btn" id="playAgainBtn">
+                    <span>🎮 Play Again</span>
                 </button>
-                <button class="grid-cell" data-index="1" aria-label="Cell 2">
-                    <img src="logo.png" alt="AUIS Logo" width="120" height="120" />
-                </button>
-                <button class="grid-cell" data-index="2" aria-label="Cell 3">
-                    <img src="logo.png" alt="AUIS Logo" width="120" height="120" />
-                </button>
-                <button class="grid-cell" data-index="3" aria-label="Cell 4">
-                    <img src="logo.png" alt="AUIS Logo" width="120" height="120" />
-                </button>
-                <button class="grid-cell" data-index="4" aria-label="Cell 5">
-                    <img src="logo.png" alt="AUIS Logo" width="120" height="120" />
-                </button>
-                <button class="grid-cell" data-index="5" aria-label="Cell 6">
-                    <img src="logo.png" alt="AUIS Logo" width="120" height="120" />
-                </button>
-                <button class="grid-cell" data-index="6" aria-label="Cell 7">
-                    <img src="logo.png" alt="AUIS Logo" width="120" height="120" />
-                </button>
-                <button class="grid-cell" data-index="7" aria-label="Cell 8">
-                    <img src="logo.png" alt="AUIS Logo" width="120" height="120" />
-                </button>
-                <button class="grid-cell" data-index="8" aria-label="Cell 9">
-                    <img src="logo.png" alt="AUIS Logo" width="120" height="120" />
+                <button class="action-btn secondary-btn" id="closeModalBtn">
+                    <span>✖ Close</span>
                 </button>
             </div>
         </div>
-    </section>
-
-    <!-- Leaderboard Section -->
-    <section class="leaderboard-section">
-        <div class="leaderboard">
-            <h2 class="leaderboard-title">Leaderboard</h2>
-            <table class="leaderboard-table">
-                <thead>
-                    <tr>
-                        <th>Rank</th>
-                        <th>Name</th>
-                        <th class="sortable" onclick="sortScoresDesc()">
-                            <span class="sort-icon">↓</span>
-                            Level
-                            <span class="sort-icon">↑</span>
-                        </th>
-                    </tr>
-                </thead>
-                <tbody class="table-data"></tbody>
-            </table>
-        </div>
-    </section>
+    </div>
 
     <script src="game.js"></script>
 </body>
