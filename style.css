@@ -1,0 +1,349 @@
+/* ==========================================================================
+   AUIS Memory Puzzle - Modern Stylesheet
+   ========================================================================== */
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-blue: #002855;
+    --secondary-blue: #5379a3;
+    --accent-blue: #77a7e2;
+    --gold: #be9f44;
+    --white: #ffffff;
+    --light-gray: #dbdbdb;
+    --shadow-light: rgba(255, 255, 255, 0.5);
+    --shadow-dark: rgba(0, 0, 0, 0.3);
+    --border-radius: 20px;
+    --transition: all 0.3s ease;
+}
+
+body {
+    font-family: 'Ubuntu', sans-serif;
+    color: var(--white);
+    background: radial-gradient(ellipse farthest-corner at center top, var(--primary-blue) 0%, var(--light-gray) 100%);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* ==========================================================================
+   Game Section
+   ========================================================================== */
+
+.game-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+}
+
+.game-container {
+    width: 100%;
+    max-width: 500px;
+}
+
+.game-title {
+    font-size: clamp(1.5rem, 4vw, 2rem);
+    text-align: center;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    text-shadow: 2px 2px 4px var(--shadow-dark);
+    letter-spacing: 1px;
+}
+
+/* Menu & Controls */
+.menu {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+.start-btn {
+    font-family: 'Ubuntu', sans-serif;
+    width: 160px;
+    height: 60px;
+    font-size: 1.75rem;
+    font-weight: 500;
+    color: var(--white);
+    background: radial-gradient(circle, var(--gold) 0%, var(--primary-blue) 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    position: relative;
+    box-shadow:
+        inset 2px 2px 2px 0px var(--shadow-light),
+        7px 7px 20px 0px rgba(0, 0, 0, 0.1),
+        4px 4px 5px 0px rgba(0, 0, 0, 0.1);
+    transition: var(--transition);
+    overflow: hidden;
+}
+
+.start-btn::before,
+.start-btn::after {
+    content: "";
+    position: absolute;
+    width: 1px;
+    height: 0;
+    box-shadow:
+        -1px -1px 20px 0px rgba(255, 255, 255, 1),
+        -4px -4px 5px 0px rgba(255, 255, 255, 1),
+        7px 7px 20px 0px rgba(0, 0, 0, 0.4),
+        4px 4px 5px 0px rgba(0, 0, 0, 0.3);
+    transition: height 500ms ease;
+}
+
+.start-btn::before {
+    right: 0;
+    top: 0;
+}
+
+.start-btn::after {
+    left: 0;
+    bottom: 0;
+}
+
+.start-btn:hover {
+    background: transparent;
+    color: var(--accent-blue);
+    box-shadow: none;
+    transform: translateY(-2px);
+}
+
+.start-btn:hover::before,
+.start-btn:hover::after {
+    height: 100%;
+}
+
+.start-btn:active {
+    transform: translateY(0);
+}
+
+.level-display {
+    font-size: 1.75rem;
+    font-weight: 500;
+    margin-top: 1.5rem;
+    min-height: 2rem;
+    text-shadow: 1px 1px 2px var(--shadow-dark);
+}
+
+/* Game Grid */
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    max-width: 400px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    background: var(--secondary-blue);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 30px var(--shadow-dark);
+}
+
+.grid-cell {
+    aspect-ratio: 1;
+    background: var(--secondary-blue);
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    transition: var(--transition);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+}
+
+.grid-cell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(255, 255, 255, 0.1);
+    opacity: 0;
+    transition: var(--transition);
+}
+
+.grid-cell:hover::before {
+    opacity: 1;
+}
+
+.grid-cell:active {
+    transform: scale(0.95);
+}
+
+.grid-cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+    transition: var(--transition);
+}
+
+/* ==========================================================================
+   Leaderboard Section
+   ========================================================================== */
+
+.leaderboard-section {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+    background: radial-gradient(ellipse farthest-corner at center top, var(--primary-blue) 0%, var(--light-gray) 100%);
+}
+
+.leaderboard {
+    width: 100%;
+    max-width: 500px;
+    min-height: 400px;
+    background: linear-gradient(to bottom, var(--primary-blue), #62788d);
+    border-radius: var(--border-radius);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    padding: 2rem;
+}
+
+.leaderboard-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--white);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    text-shadow: 2px 2px 4px var(--shadow-dark);
+}
+
+/* Table Styles */
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: center;
+}
+
+.leaderboard-table th,
+.leaderboard-table td {
+    padding: 1rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    font-size: 0.9rem;
+}
+
+.leaderboard-table th {
+    background: rgba(0, 0, 0, 0.2);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.leaderboard-table tbody tr {
+    transition: var(--transition);
+}
+
+.leaderboard-table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.leaderboard-table tbody tr:nth-child(1) {
+    background: rgba(255, 215, 0, 0.2);
+}
+
+.leaderboard-table tbody tr:nth-child(2) {
+    background: rgba(192, 192, 192, 0.2);
+}
+
+.leaderboard-table tbody tr:nth-child(3) {
+    background: rgba(205, 127, 50, 0.2);
+}
+
+.sortable {
+    cursor: pointer;
+    user-select: none;
+    position: relative;
+}
+
+.sort-icon {
+    font-size: 0.8rem;
+    opacity: 0.5;
+    transition: var(--transition);
+}
+
+.sortable:hover .sort-icon {
+    opacity: 1;
+}
+
+/* ==========================================================================
+   Responsive Design
+   ========================================================================== */
+
+@media (max-width: 480px) {
+    .game-grid {
+        gap: 8px;
+        padding: 1rem;
+    }
+
+    .game-title {
+        font-size: 1.25rem;
+    }
+
+    .start-btn {
+        width: 140px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+
+    .level-display {
+        font-size: 1.5rem;
+    }
+
+    .leaderboard {
+        padding: 1.5rem;
+    }
+
+    .leaderboard-title {
+        font-size: 1.5rem;
+    }
+
+    .leaderboard-table th,
+    .leaderboard-table td {
+        padding: 0.75rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================================
+   Animation Utilities
+   ========================================================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-out;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+.pulse {
+    animation: pulse 0.5s ease-in-out;
+}
